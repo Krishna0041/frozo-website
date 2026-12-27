@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17172a">
+<title>FROZO Ice Cream | हर Bite में खुशियों का स्वाद</title>
+<style>
+:root{--ink:#17172a;--gold:#f2c45b;--cream:#fff9ed;--pink:#f8e1e9;--muted:#697080;--line:#e9e5dc;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:#fff;color:#202233}
+header{background:linear-gradient(130deg,#17172a,#39304c);color:white;padding:22px 16px 34px}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:30px;font-weight:950;letter-spacing:3px;color:var(--gold)}
+.pill{border:1px solid #f2c45b;border-radius:99px;padding:7px 12px;color:var(--gold);font-size:12px}
+.hero{padding:38px 0 12px;max-width:700px}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.13;margin:0 0 12px}.hero h1 span{color:var(--gold)}.hero p{color:#e5e2ed;line-height:1.7}
+.btn{display:inline-block;text-decoration:none;border:0;border-radius:12px;padding:12px 17px;background:var(--gold);color:#211b12;font-weight:800;cursor:pointer}
+section{padding:30px 0}.heading{font-size:26px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:17px;padding:16px;background:white;box-shadow:0 5px 20px #1616290a}
+.emoji{font-size:36px}.card h3{margin:7px 0 3px}.desc{font-size:13px;color:var(--muted);min-height:36px}.price{font-size:20px;font-weight:850;margin:10px 0}
+.add{background:var(--ink);color:white;border:0;border-radius:10px;padding:9px 14px;font-weight:750;cursor:pointer}
+.columns{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.cartrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.qty button{border:1px solid var(--line);background:white;border-radius:7px;padding:3px 9px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:21px;font-weight:900;padding:15px 0}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #dcd9d2;border-radius:10px;font:inherit;background:white}
+textarea{min-height:75px;resize:vertical}
+.full{width:100%;background:var(--green);color:white;border:0;border-radius:12px;padding:14px;font-weight:850;font-size:16px;cursor:pointer}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+.features{background:var(--cream);border-radius:18px;padding:20px}
+footer{background:var(--ink);color:#eee;padding:25px 0;margin-top:20px}
+footer p{color:#c9c7d2;font-size:13px}
+.toast{padding:10px;background:#e8f6ed;color:#145b35;border-radius:10px;margin-top:10px;display:none}
+@media(max-width:700px){.columns{grid-template-columns:1fr}.hero{padding-top:28px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <nav><div class="logo">FROZO 🍦</div><div class="pill">ORDER ONLINE</div></nav>
+  <div class="hero">
+   <h1>हर Bite में <span>खुशियों</span> का स्वाद!</h1>
+   <p>आपकी पसंदीदा आइसक्रीम, शेक और डेज़र्ट — अब ऑर्डर करें घर बैठे। लातूर, महाराष्ट्र।</p>
+   <a class="btn" href="#menu">मेन्यू देखें ↓</a>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+<section id="menu">
+ <h2 class="heading">🍨 हमारा मेन्यू</h2><p class="sub">अपनी पसंद चुनें और कार्ट में जोड़ें।</p>
+ <div class="grid" id="products"></div>
+</section>
+<section>
+ <div class="columns">
+  <div class="card">
+   <h2 class="heading">🛒 आपका कार्ट</h2><p class="sub">ऑर्डर भेजने से पहले आइटम जाँच लें।</p>
+   <div id="cart"><p class="note">आपका कार्ट अभी खाली है।</p></div>
+   <div class="total"><span>कुल रकम</span><span id="total">₹0</span></div>
+   <p class="note">कीमतें शुरुआती उदाहरण हैं। दुकान शुरू करने से पहले अपने वास्तविक मेन्यू और कीमतें अपडेट करें।</p>
+  </div>
+  <div class="card">
+   <h2 class="heading">📝 ऑर्डर विवरण</h2>
+   <form id="orderForm">
+    <label for="name">आपका नाम</label><input id="name" required placeholder="पूरा नाम">
+    <label for="phone">मोबाइल नंबर</label><input id="phone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
+    <label for="method">ऑर्डर लेने का तरीका</label><select id="method"><option>दुकान से पिकअप</option><option>होम डिलीवरी</option></select>
+    <div id="addressBox" hidden><label for="address">डिलीवरी का पूरा पता</label><textarea id="address" placeholder="मकान नंबर, एरिया, लातूर"></textarea></div>
+    <label for="payment">पेमेंट का तरीका</label><select id="payment"><option>Cash on Delivery / दुकान पर कैश</option><option>UPI (दुकान से पुष्टि के बाद)</option></select>
+    <button class="full" type="submit">WhatsApp पर ऑर्डर भेजें</button>
+    <div class="toast" id="toast">WhatsApp खुल रहा है। कृपया संदेश भेजकर ऑर्डर की पुष्टि करें।</div>
+   </form>
+   <p class="note">ऑर्डर WhatsApp पर भेजा जाएगा। दुकान की तरफ से पुष्टि मिलने के बाद ही ऑर्डर पक्का माना जाएगा। UPI भुगतान की पुष्टि दुकान से करें।</p>
+  </div>
+ </div>
+</section>
+<section>
+ <div class="features">
+  <h2 class="heading">⭐ FROZO क्यों?</h2>
+  <div class="grid">
+   <div><b>🍦 पसंदीदा फ्लेवर</b><p class="note">क्लासिक और स्पेशल डेज़र्ट।</p></div>
+   <div><b>🛍️ आसान ऑर्डर</b><p class="note">मेन्यू चुनें और WhatsApp पर भेजें।</p></div>
+   <div><b>❤️ आपकी खुशी</b><p class="note">हर ऑर्डर पर दोस्ताना सेवा।</p></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><div class="logo">FROZO 🍦</div><p>हर Bite में खुशियों का स्वाद!</p><p>लातूर, महाराष्ट्र</p><p>ऑर्डर WhatsApp: +91 99213 42158</p><p>© FROZO Ice Cream</p></div></footer>
+<script>
+const WHATSAPP_NUMBER="919921342158";
+const items=[
+ {id:1,name:"Vanilla Cone",desc:"क्रीमी वनीला आइसक्रीम",price:40,emoji:"🍦"},
+ {id:2,name:"Chocolate Cup",desc:"रिच चॉकलेट फ्लेवर",price:50,emoji:"🍫"},
+ {id:3,name:"Strawberry Cup",desc:"फ्रूटी स्ट्रॉबेरी",price:50,emoji:"🍓"},
+ {id:4,name:"Special Sundae",desc:"चॉकलेट टॉपिंग के साथ",price:120,emoji:"🍨"},
+ {id:5,name:"Chocolate Shake",desc:"ठंडा और क्रीमी शेक",price:90,emoji:"🥤"},
+ {id:6,name:"Brownie Sundae",desc:"ब्राउनी और आइसक्रीम",price:140,emoji:"🍧"}
+];
+const cart={};
+const $=id=>document.getElementById(id);
+function render(){
+ $("products").innerHTML=items.map(p=>`<article class="card"><div class="emoji">${p.emoji}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">₹${p.price}</div><button class="add" onclick="addItem(${p.id})">+ कार्ट में जोड़ें</button></article>`).join("");
+ let count=0,total=0,rows=[];
+ items.forEach(p=>{let q=cart[p.id]||0;count+=q;total+=q*p.price;if(q)rows.push(`<div class="cartrow"><span>${p.name}<br><small>₹${p.price} × ${q}</small></span><span class="qty"><button type="button" onclick="changeQty(${p.id},-1)">−</button> ${q} <button type="button" onclick="changeQty(${p.id},1)">+</button></span><b>₹${q*p.price}</b></div>`)});
+ $("cart").innerHTML=rows.join("")||'<p class="note">आपका कार्ट अभी खाली है।</p>';
+ $("total").textContent="₹"+total;
+}
+function addItem(id){cart[id]=(cart[id]||0)+1;render()}
+function changeQty(id,n){cart[id]=Math.max(0,(cart[id]||0)+n);render()}
+$("method").addEventListener("change",()=>{$("addressBox").hidden=$("method").value!=="होम डिलीवरी";$("address").required=!$("addressBox").hidden});
+$("orderForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ let chosen=items.filter(p=>cart[p.id]>0);
+ if(!chosen.length){alert("पहले मेन्यू से आइटम चुनें।");return}
+ let total=chosen.reduce((s,p)=>s+p.price*cart[p.id],0);
+ let msg=[
+  "🍦 FROZO ICE CREAM ORDER",
+  "नाम: "+$("name").value.trim(),
+  "मोबाइल: "+$("phone").value.trim(),
+  ...chosen.map(p=>`${p.name} × ${cart[p.id]} = ₹${p.price*cart[p.id]}`),
+  "कुल रकम: ₹"+total,
+  "ऑर्डर: "+$("method").value,
+  "पता: "+($("address").value.trim()||"दुकान से पिकअप"),
+  "पेमेंट: "+$("payment").value
+ ].join("\n");
+ $("toast").style.display="block";
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener");
+});
+render();
+</script>
+</body>
+</html>
