@@ -1,133 +1,121 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17172a">
-<title>FROZO Ice Cream | हर Bite में खुशियों का स्वाद</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FROZÉA Ice Cream | Online Order</title>
 <style>
-:root{--ink:#17172a;--gold:#f2c45b;--cream:#fff9ed;--pink:#f8e1e9;--muted:#697080;--line:#e9e5dc;--green:#16834a}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:#fff;color:#202233}
-header{background:linear-gradient(130deg,#17172a,#39304c);color:white;padding:22px 16px 34px}
-.wrap{max-width:1080px;margin:auto;padding:0 16px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-size:30px;font-weight:950;letter-spacing:3px;color:var(--gold)}
-.pill{border:1px solid #f2c45b;border-radius:99px;padding:7px 12px;color:var(--gold);font-size:12px}
-.hero{padding:38px 0 12px;max-width:700px}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.13;margin:0 0 12px}.hero h1 span{color:var(--gold)}.hero p{color:#e5e2ed;line-height:1.7}
-.btn{display:inline-block;text-decoration:none;border:0;border-radius:12px;padding:12px 17px;background:var(--gold);color:#211b12;font-weight:800;cursor:pointer}
-section{padding:30px 0}.heading{font-size:26px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{border:1px solid var(--line);border-radius:17px;padding:16px;background:white;box-shadow:0 5px 20px #1616290a}
-.emoji{font-size:36px}.card h3{margin:7px 0 3px}.desc{font-size:13px;color:var(--muted);min-height:36px}.price{font-size:20px;font-weight:850;margin:10px 0}
-.add{background:var(--ink);color:white;border:0;border-radius:10px;padding:9px 14px;font-weight:750;cursor:pointer}
-.columns{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
-.cartrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.qty button{border:1px solid var(--line);background:white;border-radius:7px;padding:3px 9px;cursor:pointer}
-.total{display:flex;justify-content:space-between;font-size:21px;font-weight:900;padding:15px 0}
-label{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #dcd9d2;border-radius:10px;font:inherit;background:white}
-textarea{min-height:75px;resize:vertical}
-.full{width:100%;background:var(--green);color:white;border:0;border-radius:12px;padding:14px;font-weight:850;font-size:16px;cursor:pointer}
-.note{font-size:12px;color:var(--muted);line-height:1.6}
-.features{background:var(--cream);border-radius:18px;padding:20px}
-footer{background:var(--ink);color:#eee;padding:25px 0;margin-top:20px}
-footer p{color:#c9c7d2;font-size:13px}
-.toast{padding:10px;background:#e8f6ed;color:#145b35;border-radius:10px;margin-top:10px;display:none}
-@media(max-width:700px){.columns{grid-template-columns:1fr}.hero{padding-top:28px}}
+:root{--purple:#35105d;--deep:#21083d;--pink:#f02d91;--gold:#f7c85c;--cream:#fff8ed;--ink:#291b35}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff8ed;color:var(--ink)}
+header{background:linear-gradient(120deg,#21083d,#54127b);color:white;padding:22px 16px 28px;text-align:center}
+.logo{font-size:clamp(30px,7vw,52px);font-weight:900;letter-spacing:2px;color:#ffd76a;text-shadow:2px 3px 0 #a44c18,0 0 18px #ffb5e4}
+header p{margin:7px 0 0;color:#ffe8f5;font-size:15px}
+.wrap{max-width:1000px;margin:20px auto;padding:0 14px}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.panel{background:white;border:1px solid #ead9f3;border-radius:16px;padding:16px;box-shadow:0 5px 18px #35105d0b}
+label{font-weight:700;display:block;margin-bottom:8px}
+.tables{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tablebtn{border:1px solid #d8c5e3;background:#fff;color:#4a176b;padding:12px 4px;border-radius:9px;font-weight:800;font-size:17px;cursor:pointer}
+.tablebtn.selected{background:#4a176b;color:#fff;border-color:#4a176b}
+.selectedtable{margin-top:10px;font-size:14px;color:#6b467e}
+select,input{width:100%;padding:12px;border:1px solid #d8c5e3;border-radius:10px;background:#fff;font-size:16px}
+h2{color:#4a176b;margin:8px 0 14px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.item{background:white;border-radius:16px;border:1px solid #ead9f3;overflow:hidden;box-shadow:0 5px 18px #35105d0b}
+.pic{height:115px;background:linear-gradient(135deg,#f8d6ed,#e9d8ff);display:grid;place-items:center;font-size:55px}
+.info{padding:13px}.info h3{margin:0 0 6px;color:#3e145e}.info p{font-size:13px;color:#6f6078;margin:0 0 10px;min-height:30px}
+.price{font-weight:800;color:#a0166c;font-size:18px}.add{float:right;border:0;background:#4a176b;color:white;border-radius:9px;padding:8px 12px;font-weight:700;cursor:pointer}
+.cart{margin-top:20px}.cartrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee}.qty button{border:0;background:#f3e4fb;padding:4px 9px;border-radius:6px;cursor:pointer}
+.total{font-size:23px;font-weight:900;color:#4a176b;margin:16px 0}
+.order{width:100%;border:0;background:#128c4a;color:white;padding:15px;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer}
+.note{font-size:12px;color:#76687e;margin-top:10px}
+footer{text-align:center;background:#21083d;color:#fff;padding:20px;margin-top:30px}
+@media(max-width:700px){.menu{grid-template-columns:repeat(2,1fr)}.top{grid-template-columns:1fr}}
+@media(max-width:420px){.menu{grid-template-columns:1fr 1fr}.pic{height:90px;font-size:43px}.info{padding:10px}}
 </style>
 </head>
 <body>
 <header>
- <div class="wrap">
-  <nav><div class="logo">FROZO 🍦</div><div class="pill">ORDER ONLINE</div></nav>
-  <div class="hero">
-   <h1>हर Bite में <span>खुशियों</span> का स्वाद!</h1>
-   <p>आपकी पसंदीदा आइसक्रीम, शेक और डेज़र्ट — अब ऑर्डर करें घर बैठे। लातूर, महाराष्ट्र।</p>
-   <a class="btn" href="#menu">मेन्यू देखें ↓</a>
-  </div>
- </div>
+  <div class="logo">FROZÉA 🍦</div>
+  <p>Har Swad Mein Khushi… | Online Ice Cream Order</p>
 </header>
-<main class="wrap">
-<section id="menu">
- <h2 class="heading">🍨 हमारा मेन्यू</h2><p class="sub">अपनी पसंद चुनें और कार्ट में जोड़ें।</p>
- <div class="grid" id="products"></div>
-</section>
-<section>
- <div class="columns">
-  <div class="card">
-   <h2 class="heading">🛒 आपका कार्ट</h2><p class="sub">ऑर्डर भेजने से पहले आइटम जाँच लें।</p>
-   <div id="cart"><p class="note">आपका कार्ट अभी खाली है।</p></div>
-   <div class="total"><span>कुल रकम</span><span id="total">₹0</span></div>
-   <p class="note">कीमतें शुरुआती उदाहरण हैं। दुकान शुरू करने से पहले अपने वास्तविक मेन्यू और कीमतें अपडेट करें।</p>
+<div class="wrap">
+  <div class="top">
+    <div class="panel">
+      <label>अपना टेबल नंबर चुनें (1–10)</label>
+      <div class="tables" id="tables">
+        <button type="button" class="tablebtn selected" onclick="selectTable(1)">1</button>
+        <button type="button" class="tablebtn" onclick="selectTable(2)">2</button>
+        <button type="button" class="tablebtn" onclick="selectTable(3)">3</button>
+        <button type="button" class="tablebtn" onclick="selectTable(4)">4</button>
+        <button type="button" class="tablebtn" onclick="selectTable(5)">5</button>
+        <button type="button" class="tablebtn" onclick="selectTable(6)">6</button>
+        <button type="button" class="tablebtn" onclick="selectTable(7)">7</button>
+        <button type="button" class="tablebtn" onclick="selectTable(8)">8</button>
+        <button type="button" class="tablebtn" onclick="selectTable(9)">9</button>
+        <button type="button" class="tablebtn" onclick="selectTable(10)">10</button>
+      </div>
+      <div class="selectedtable">आपका चुना हुआ टेबल: <strong id="tableShown">1</strong></div>
+      <input type="hidden" id="table" value="1">
+    </div>
+    <div class="panel">
+      <label for="customer">ग्राहक का नाम (वैकल्पिक)</label>
+      <input id="customer" placeholder="अपना नाम लिखें">
+      <p class="note">ऑर्डर WhatsApp पर भेजने से पहले मेन्यू और टेबल नंबर चेक करें।</p>
+    </div>
   </div>
-  <div class="card">
-   <h2 class="heading">📝 ऑर्डर विवरण</h2>
-   <form id="orderForm">
-    <label for="name">आपका नाम</label><input id="name" required placeholder="पूरा नाम">
-    <label for="phone">मोबाइल नंबर</label><input id="phone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
-    <label for="method">ऑर्डर लेने का तरीका</label><select id="method"><option>दुकान से पिकअप</option><option>होम डिलीवरी</option></select>
-    <div id="addressBox" hidden><label for="address">डिलीवरी का पूरा पता</label><textarea id="address" placeholder="मकान नंबर, एरिया, लातूर"></textarea></div>
-    <label for="payment">पेमेंट का तरीका</label><select id="payment"><option>Cash on Delivery / दुकान पर कैश</option><option>UPI (दुकान से पुष्टि के बाद)</option></select>
-    <button class="full" type="submit">WhatsApp पर ऑर्डर भेजें</button>
-    <div class="toast" id="toast">WhatsApp खुल रहा है। कृपया संदेश भेजकर ऑर्डर की पुष्टि करें।</div>
-   </form>
-   <p class="note">ऑर्डर WhatsApp पर भेजा जाएगा। दुकान की तरफ से पुष्टि मिलने के बाद ही ऑर्डर पक्का माना जाएगा। UPI भुगतान की पुष्टि दुकान से करें।</p>
+
+  <h2>🍨 हमारा आइसक्रीम मेन्यू</h2>
+  <div class="menu" id="menu"></div>
+
+  <div class="panel cart">
+    <h2>🛒 आपका ऑर्डर</h2>
+    <div id="cart"><p>अभी कोई आइटम नहीं चुना है।</p></div>
+    <div class="total">कुल: ₹<span id="total">0</span></div>
+    <button class="order" onclick="sendOrder()">WhatsApp पर ऑर्डर भेजें</button>
+    <p class="note">बटन दबाने पर आपके WhatsApp में ऑर्डर का मैसेज खुलेगा। ग्राहक Send दबाकर ऑर्डर भेजेगा।</p>
   </div>
- </div>
-</section>
-<section>
- <div class="features">
-  <h2 class="heading">⭐ FROZO क्यों?</h2>
-  <div class="grid">
-   <div><b>🍦 पसंदीदा फ्लेवर</b><p class="note">क्लासिक और स्पेशल डेज़र्ट।</p></div>
-   <div><b>🛍️ आसान ऑर्डर</b><p class="note">मेन्यू चुनें और WhatsApp पर भेजें।</p></div>
-   <div><b>❤️ आपकी खुशी</b><p class="note">हर ऑर्डर पर दोस्ताना सेवा।</p></div>
-  </div>
- </div>
-</section>
-</main>
-<footer><div class="wrap"><div class="logo">FROZO 🍦</div><p>हर Bite में खुशियों का स्वाद!</p><p>लातूर, महाराष्ट्र</p><p>ऑर्डर WhatsApp: +91 99213 42158</p><p>© FROZO Ice Cream</p></div></footer>
+</div>
+<footer>FROZÉA Ice Cream · Har Swad Mein Khushi…<br>ऑर्डर और सहायता: WhatsApp 9921342158</footer>
 <script>
-const WHATSAPP_NUMBER="919921342158";
-const items=[
- {id:1,name:"Vanilla Cone",desc:"क्रीमी वनीला आइसक्रीम",price:40,emoji:"🍦"},
- {id:2,name:"Chocolate Cup",desc:"रिच चॉकलेट फ्लेवर",price:50,emoji:"🍫"},
- {id:3,name:"Strawberry Cup",desc:"फ्रूटी स्ट्रॉबेरी",price:50,emoji:"🍓"},
- {id:4,name:"Special Sundae",desc:"चॉकलेट टॉपिंग के साथ",price:120,emoji:"🍨"},
- {id:5,name:"Chocolate Shake",desc:"ठंडा और क्रीमी शेक",price:90,emoji:"🥤"},
- {id:6,name:"Brownie Sundae",desc:"ब्राउनी और आइसक्रीम",price:140,emoji:"🍧"}
+const products=[
+{name:"Mini Ice Cream Cup",desc:"छोटा कप, बच्चों के लिए",price:10,emoji:"🍦"},
+{name:"Vanilla Scoop",desc:"क्लासिक वनीला फ्लेवर",price:40,emoji:"🍨"},
+{name:"Chocolate Scoop",desc:"रिच चॉकलेट स्वाद",price:50,emoji:"🍫"},
+{name:"Strawberry Cup",desc:"स्ट्रॉबेरी क्रीमी कप",price:60,emoji:"🍓"},
+{name:"Double Scoop",desc:"दो पसंदीदा स्कूप",price:80,emoji:"🍧"},
+{name:"Waffle Cone",desc:"क्रिस्पी कोन के साथ",price:90,emoji:"🍦"},
+{name:"Chocolate Milkshake",desc:"ठंडा चॉकलेट शेक",price:110,emoji:"🥤"},
+{name:"Brownie Sundae",desc:"ब्राउनी और आइसक्रीम",price:150,emoji:"🍮"},
+{name:"Family Ice Cream Pack",desc:"घर और परिवार के लिए",price:250,emoji:"🧁"},
+{name:"FROZÉA Special Party Pack",desc:"स्पेशल बड़ा पैक",price:370,emoji:"🎉"}
 ];
-const cart={};
-const $=id=>document.getElementById(id);
-function render(){
- $("products").innerHTML=items.map(p=>`<article class="card"><div class="emoji">${p.emoji}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">₹${p.price}</div><button class="add" onclick="addItem(${p.id})">+ कार्ट में जोड़ें</button></article>`).join("");
- let count=0,total=0,rows=[];
- items.forEach(p=>{let q=cart[p.id]||0;count+=q;total+=q*p.price;if(q)rows.push(`<div class="cartrow"><span>${p.name}<br><small>₹${p.price} × ${q}</small></span><span class="qty"><button type="button" onclick="changeQty(${p.id},-1)">−</button> ${q} <button type="button" onclick="changeQty(${p.id},1)">+</button></span><b>₹${q*p.price}</b></div>`)});
- $("cart").innerHTML=rows.join("")||'<p class="note">आपका कार्ट अभी खाली है।</p>';
- $("total").textContent="₹"+total;
+let cart={};
+const menu=document.getElementById("menu");
+products.forEach((p,i)=>{menu.innerHTML+=`<div class="item"><div class="pic">${p.emoji}</div><div class="info"><h3>${p.name}</h3><p>${p.desc}</p><span class="price">₹${p.price}</span><button class="add" onclick="add(${i})">+ Add</button></div></div>`});
+function selectTable(n){document.getElementById("table").value=n;document.getElementById("tableShown").textContent=n;document.querySelectorAll(".tablebtn").forEach((b,i)=>b.classList.toggle("selected",i+1===n));}
+// QR code se aaya table number automatically select karein
+const tableFromQR = Number(new URLSearchParams(window.location.search).get("table"));
+if (Number.isInteger(tableFromQR) && tableFromQR >= 1 && tableFromQR <= 10) selectTable(tableFromQR);
+function add(i){cart[i]=(cart[i]||0)+1;renderCart()}
+function change(i,d){cart[i]+=d;if(cart[i]<=0)delete cart[i];renderCart()}
+function renderCart(){let el=document.getElementById("cart"),total=0;let keys=Object.keys(cart);if(!keys.length){el.innerHTML="<p>अभी कोई आइटम नहीं चुना है।</p>"}else{el.innerHTML=keys.map(k=>{let p=products[k],sub=p.price*cart[k];total+=sub;return `<div class="cartrow"><div>${p.name}<br><b>₹${sub}</b></div><div class="qty"><button onclick="change(${k},-1)">−</button> ${cart[k]} <button onclick="change(${k},1)">+</button></div></div>`}).join("")}document.getElementById("total").textContent=total}
+function sendOrder(){
+ if(!Object.keys(cart).length){alert("कृपया पहले मेन्यू से आइटम चुनें।");return}
+ let table=document.getElementById("table").value;
+ let name=document.getElementById("customer").value.trim();
+ let total=0;
+ let lines=Object.keys(cart).map(k=>{let p=products[k],sub=p.price*cart[k];total+=sub;return `${p.name} x ${cart[k]} = ₹${sub}`});
+ let msg=`🍦 FROZÉA ICE CREAM ORDER
+टेबल नंबर: ${table}
+ग्राहक का नाम: ${name||"नाम नहीं दिया"}
+
+${lines.join("\\n")}
+
+कुल बिल: ₹${total}
+कृपया ऑर्डर कन्फर्म करें।`;
+ window.location.href="https://wa.me/919921342158?text="+encodeURIComponent(msg);
 }
-function addItem(id){cart[id]=(cart[id]||0)+1;render()}
-function changeQty(id,n){cart[id]=Math.max(0,(cart[id]||0)+n);render()}
-$("method").addEventListener("change",()=>{$("addressBox").hidden=$("method").value!=="होम डिलीवरी";$("address").required=!$("addressBox").hidden});
-$("orderForm").addEventListener("submit",e=>{
- e.preventDefault();
- let chosen=items.filter(p=>cart[p.id]>0);
- if(!chosen.length){alert("पहले मेन्यू से आइटम चुनें।");return}
- let total=chosen.reduce((s,p)=>s+p.price*cart[p.id],0);
- let msg=[
-  "🍦 FROZO ICE CREAM ORDER",
-  "नाम: "+$("name").value.trim(),
-  "मोबाइल: "+$("phone").value.trim(),
-  ...chosen.map(p=>`${p.name} × ${cart[p.id]} = ₹${p.price*cart[p.id]}`),
-  "कुल रकम: ₹"+total,
-  "ऑर्डर: "+$("method").value,
-  "पता: "+($("address").value.trim()||"दुकान से पिकअप"),
-  "पेमेंट: "+$("payment").value
- ].join("\n");
- $("toast").style.display="block";
- window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener");
-});
-render();
 </script>
 </body>
 </html>
